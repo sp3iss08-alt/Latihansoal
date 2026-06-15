@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Soal SNMPTN IPC — Penalaran Bahasa & Skolastik</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;color:#1e293b;min-height:100vh}
+  .topbar{background:#1a3a5c;color:#fff;padding:12px 24px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .topbar h1{font-size:16px;font-weight:600;letter-spacing:.01em}
+  .topbar .badges{display:flex;gap:8px;margin-left:auto}
+  .badge{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600;white-space:nowrap}
+  .badge-blue{background:#2563a8;color:#fff}
+  .badge-warn{background:#d97706;color:#fff}
+  .badge-green{background:#15803d;color:#fff}
+  .container{max-width:780px;margin:0 auto;padding:24px 16px 60px}
+  .header-card{background:#fff;border-radius:16px;padding:28px;margin-bottom:24px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+  .header-card h2{font-size:22px;font-weight:700;color:#1a3a5c;margin-bottom:6px}
+  .header-card p{font-size:14px;color:#64748b;line-height:1.6;margin-bottom:14px}
+  .meta-row{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#64748b;margin-bottom:14px}
+  .meta-item{display:flex;align-items:center;gap:5px}
+  .meta-item span{font-size:16px}
+  .progress-wrap{height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden}
+  .progress-fill{height:100%;background:#2563a8;border-radius:3px;transition:width .4s}
+  .progress-label{font-size:11px;color:#94a3b8;margin-top:5px}
+  .section-header{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;border-radius:10px;margin-bottom:12px;border-left:4px solid #2563a8;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .section-header.ind{border-left-color:#0f766e}
+  .section-header.eng{border-left-color:#7c3aed}
+  .section-header.sko{border-left-color:#b45309}
+  .section-header h3{font-size:13px;font-weight:700;letter-spacing:.03em}
+  .section-header .icon{font-size:18px}
+  .card{background:#fff;border-radius:14px;padding:20px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1.5px solid #e2e8f0;transition:border-color .2s}
+  .card:hover{border-color:#93c5fd}
+  .qnum{font-size:11px;color:#94a3b8;font-weight:600;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+  .qtxt{font-size:14.5px;font-weight:600;color:#1e293b;line-height:1.65;margin-bottom:10px}
+  .passage{font-size:13px;color:#475569;background:#f8fafc;border-left:3px solid #93c5fd;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:12px;line-height:1.7;font-style:italic}
+  .opts{display:flex;flex-direction:column;gap:7px}
+  .opt{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:10px;border:1.5px solid #e2e8f0;cursor:pointer;font-size:13.5px;color:#334155;line-height:1.5;transition:all .15s;user-select:none}
+  .opt:hover{border-color:#93c5fd;background:#eff6ff}
+  .opt.selected{border-color:#2563a8;background:#eff6ff;color:#1e40af}
+  .opt.correct{border-color:#15803d;background:#f0fdf4;color:#14532d!important}
+  .opt.wrong{border-color:#dc2626;background:#fef2f2;color:#991b1b!important}
+  .opt input{display:none}
+  .opt-key{font-weight:700;flex-shrink:0;width:20px}
+  .expl{font-size:12.5px;color:#475569;margin-top:8px;padding:10px 14px;background:#f8fafc;border-radius:8px;display:none;line-height:1.6;border-left:3px solid #94a3b8}
+  .expl.show{display:block}
+  .expl strong{color:#1a3a5c}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;margin-bottom:16px}
+  .btn{cursor:pointer;font-size:14px;font-weight:600;border-radius:10px;padding:10px 24px;transition:all .15s;display:flex;align-items:center;gap:6px}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:#1a3a5c;color:#fff;border:none;box-shadow:0 2px 8px rgba(26,58,92,.2)}
+  .btn-primary:hover{background:#2563a8}
+  .btn-outline{background:#fff;border:1.5px solid #cbd5e1;color:#334155}
+  .btn-outline:hover{background:#f1f5f9;border-color:#94a3b8}
+  .result-box{border-radius:14px;padding:24px;margin-top:20px;display:none}
+  .result-box.show{display:block}
+  .result-box.pass{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid #86efac}
+  .result-box.fail{background:linear-gradient(135deg,#fef2f2,#fee2e2);border:2px solid #fca5a5}
+  .score-big{font-size:38px;font-weight:800;margin-bottom:4px}
+  .pass .score-big{color:#15803d}
+  .fail .score-big{color:#dc2626}
+  .result-msg{font-size:15px;font-weight:600;margin-bottom:4px}
+  .result-detail{font-size:13px;color:#64748b}
+  .result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .stat-box{background:rgba(255,255,255,.7);border-radius:10px;padding:12px;text-align:center}
+  .stat-num{font-size:22px;font-weight:700}
+  .stat-label{font-size:11px;color:#64748b;margin-top:2px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  .leg{display:flex;align-items:center;gap:5px;font-size:12px;color:#64748b}
+  .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+  footer{text-align:center;font-size:11px;color:#94a3b8;padding:20px;margin-top:12px}
+  @media(max-width:520px){.topbar h1{font-size:13px}.topbar .badges{display:none}.score-big{font-size:28px}.result-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>🎓 Latihan SNMPTN IPC — Penalaran Bahasa &amp; Skolastik</h1>
+  <div class="badges">
+    <span class="badge badge-blue">20 Soal</span>
+    <span class="badge badge-warn">45 Menit</span>
+    <span class="badge badge-green">IPC</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="header-card">
+    <h2>Latihan Soal Penalaran Bahasa &amp; Potensi Skolastik</h2>
+    <p>Mencakup Penalaran Bahasa Indonesia, Bahasa Inggris, dan Potensi Skolastik (Logika, Numerik, Verbal). Pilih satu jawaban terbaik pada setiap soal, lalu klik <strong>Selesai & Lihat Nilai</strong>.</p>
+    <div class="meta-row">
+      <div class="meta-item"><span>📘</span> Bahasa Indonesia — 7 soal</div>
+      <div class="meta-item"><span>🌐</span> Bahasa Inggris — 7 soal</div>
+      <div class="meta-item"><span>🧠</span> Potensi Skolastik — 6 soal</div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+    <div class="progress-label" id="prog-label">0 / 20 soal dijawab</div>
+  </div>
+
+  <div class="legend">
+    <div class="leg"><div class="dot" style="background:#2563a8"></div> Dipilih</div>
+    <div class="leg"><div class="dot" style="background:#15803d"></div> Benar</div>
+    <div class="leg"><div class="dot" style="background:#dc2626"></div> Salah</div>
+  </div>
+
+  <div id="quiz-container"></div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="submitQuiz()">✅ Selesai &amp; Lihat Nilai</button>
+    <button class="btn btn-outline" onclick="resetQuiz()">🔄 Ulangi dari Awal</button>
+  </div>
+
+  <div class="result-box" id="result-box">
+    <div class="score-big" id="score-val"></div>
+    <div class="result-msg" id="score-msg"></div>
+    <div class="result-detail" id="score-detail"></div>
+    <div class="result-grid">
+      <div class="stat-box"><div class="stat-num" id="stat-benar" style="color:#15803d">-</div><div class="stat-label">Benar</div></div>
+      <div class="stat-box"><div class="stat-num" id="stat-salah" style="color:#dc2626">-</div><div class="stat-label">Salah</div></div>
+      <div class="stat-box"><div class="stat-num" id="stat-nilai" style="color:#2563a8">-</div><div class="stat-label">Nilai</div></div>
+    </div>
+  </div>
+
+  <footer>Dibuat dengan Claude AI &bull; Modul Belajar Mandiri SNMPTN IPC 2025</footer>
+</div>
+
+<script>
+const soal = [
+  {
+    sek:"Penalaran Bahasa Indonesia", cls:"ind", icon:"📘",
+    list:[
+      {
+        q:"Bacalah paragraf berikut:\n\nMembaca bukan hanya kegiatan mengeja kata demi kata. Membaca adalah proses aktif memahami makna dari rangkaian simbol. Seseorang yang membaca dengan efektif tidak hanya memahami isi, tetapi juga mampu mengevaluasi, menganalisis, dan mensintesis informasi yang diperoleh.\n\nIde pokok paragraf tersebut adalah ...",
+        opts:["Membaca adalah kegiatan mengeja kata","Membaca adalah proses aktif memahami makna","Membaca perlu dilakukan setiap hari","Membaca menggunakan simbol-simbol tertentu"],
+        ans:1,
+        expl:"<strong>Pembahasan:</strong> Kalimat utama ada di kalimat kedua: 'Membaca adalah proses aktif memahami makna dari rangkaian simbol.' Kalimat pertama adalah pengantar, kalimat ketiga adalah penjelas. Ide pokok selalu ada di kalimat utama."
+      },
+      {
+        q:"Kata 'mensintesis' pada bacaan di atas bersinonim dengan ...",
+        opts:["Memisahkan","Memadukan","Menganalisis","Mengevaluasi"],
+        ans:1,
+        expl:"<strong>Pembahasan:</strong> 'Mensintesis' berasal dari 'sintesis' yang berarti proses memadukan atau menggabungkan berbagai unsur menjadi satu kesatuan baru. Berbeda dengan 'menganalisis' (mengurai) atau 'mengevaluasi' (menilai)."
+      },
+      {
+        q:"Penulisan kata depan yang benar sesuai EYD adalah ...",
+        opts:["Ia pergi ke-supermarket setiap minggu","Ia pergi ke supermarket setiap minggu","Ia pergi kesupermarket setiap minggu","Ia pergi Ke Supermarket setiap minggu"],
+        ans:1,
+        expl:"<strong>Pembahasan:</strong> 'ke' sebagai kata depan yang menunjukkan tempat atau arah ditulis TERPISAH dari kata yang mengikutinya: 'ke supermarket', 'ke sekolah', 'ke sana'. Berbeda dengan awalan 'ke-' yang digabung: 'ketua', 'kedua'."
+      },
+      {
+        q:"Kalimat manakah yang menggunakan kata baku yang benar?",
+        opts:["Tolong berikan ijin tertulis kepada saya","Saya sudah mendapat izin dari orang tua","Ijin belajar hari ini telah diberikan","Surat ijin absen sudah dikumpulkan"],
+        ans:1,
+        expl:"<strong>Pembahasan:</strong> Menurut KBBI, bentuk baku adalah 'izin', bukan 'ijin'. Kata baku lain yang sering keliru: foto/photo, jadwal/jadual, kuitansi/kwitansi, apotek/apotik."
+      },
+      {
+        q:"\"Gubernur Ridwan Kamil meresmikan jalan tol baru di jawa barat kemarin.\"\n\nKesalahan penulisan huruf kapital pada kalimat di atas terdapat pada ...",
+        opts:["Kata 'Gubernur' seharusnya tidak kapital","Kata 'Jawa Barat' seharusnya huruf kapital semua","Kata 'kemarin' seharusnya kapital","Kata 'tol' seharusnya kapital"],
+        ans:1,
+        expl:"<strong>Pembahasan:</strong> 'Jawa Barat' adalah nama wilayah/daerah resmi yang harus ditulis dengan huruf kapital pada setiap katanya. Aturan EYD: nama geografi resmi selalu diawali huruf kapital."
+      },
+      {
+        q:"Perhatikan kalimat berikut:\n\n'Para siswa-siswa rajin belajar setiap hari.'\n\nKesalahan pada kalimat tersebut adalah ...",
+        opts:["Penggunaan kata 'rajin' yang tidak tepat","Pemborosan kata karena 'para' dan 'siswa-siswa' sama-sama bermakna jamak","Penulisan kata 'belajar' yang salah","Tidak ada kesalahan dalam kalimat tersebut"],
+        ans:1,
+        expl:"<strong>Pembahasan:</strong> Ini disebut 'pleonasme' — penggunaan kata berlebihan yang bermakna sama. 'Para' sudah menyatakan jamak, begitu pula kata ulang 'siswa-siswa'. Gunakan salah satu: 'Para siswa rajin belajar' ATAU 'Siswa-siswa rajin belajar'."
+      },
+      {
+        q:"Kalimat berikut yang merupakan kalimat majemuk bertingkat adalah ...",
+        opts:["Ayah membaca koran dan ibu memasak di dapur","Dia tidak datang ke sekolah karena sakit keras","Rina menyanyi sementara Rina menari di panggung","Mereka belajar bersama dan bermain di taman"],
+        ans:1,
+        expl:"<strong>Pembahasan:</strong> Kalimat majemuk bertingkat memiliki induk kalimat dan anak kalimat yang dihubungkan konjungsi subordinatif. 'karena' adalah konjungsi subordinatif (sebab-akibat), sehingga 'Dia tidak datang ke sekolah' = induk, 'karena sakit keras' = anak kalimat."
+      }
+    ]
+  },
+  {
+    sek:"Penalaran Bahasa Inggris", cls:"eng", icon:"🌐",
+    list:[
+      {
+        q:"Read the passage:\n\nDeforestation has become one of the most serious environmental threats of our time. Every year, millions of hectares of forest are cleared for agriculture, mining, and urban development. This destruction not only harms biodiversity but also accelerates climate change.\n\nWhat is the main idea of the passage?",
+        opts:["Deforestation is caused only by agriculture","Forests are being cleared for many different purposes","Deforestation is a serious environmental threat with wide-ranging impacts","Climate change is the biggest environmental problem today"],
+        ans:2,
+        expl:"<strong>Explanation:</strong> The main idea covers the whole passage — deforestation is a serious threat that causes both biodiversity loss AND climate change acceleration. Option C is the most comprehensive and accurate summary of all three sentences."
+      },
+      {
+        q:"Choose the grammatically correct sentence:",
+        opts:["She don't know the answer to the question","She doesn't knows the answer to the question","She doesn't know the answer to the question","She not know the answer to the question"],
+        ans:2,
+        expl:"<strong>Explanation:</strong> In Simple Present tense with third-person singular subjects (she/he/it), use 'does not (doesn't)' + bare infinitive (V1 without 's'). Pattern: She doesn't + know (not 'knows'). Rule: when using auxiliary 'does', the main verb stays in base form."
+      },
+      {
+        q:"The word 'accelerates' in the passage above is closest in meaning to ...",
+        opts:["Reduces or slows down","Speeds up or makes faster","Completely stops","Initially causes"],
+        ans:1,
+        expl:"<strong>Explanation:</strong> 'Accelerates' (from 'accelerate') means to make something happen faster or at a greater rate. It is most similar to 'speeds up'. The opposite would be 'decelerates' or 'slows down'."
+      },
+      {
+        q:"Choose the best connector to complete the sentence:\n\n\"The scientist made an important discovery; _______, she published her findings in a major journal.\"",
+        opts:["however","because","therefore","although"],
+        ans:2,
+        expl:"<strong>Explanation:</strong> 'Therefore' expresses a logical result or conclusion (cause → effect). The discovery CAUSED her to publish. 'However' = contrast; 'although' = concession; 'because' needs different sentence structure (because + clause, not at the start of a result clause)."
+      },
+      {
+        q:"Which sentence uses the Present Perfect tense correctly?",
+        opts:["I have went to Bali last year for vacation","She has already finished her homework tonight","They have visit Paris in 2019 for a conference","He has gone to school yesterday morning"],
+        ans:1,
+        expl:"<strong>Explanation:</strong> Present Perfect = have/has + V3 (past participle). 'Finished' is the correct V3 of 'finish'. Important: Present Perfect CANNOT be used with specific past time expressions like 'last year', 'yesterday', or 'in 2019' — those require Simple Past."
+      },
+      {
+        q:"\"Despite the heavy rain, the outdoor event _______ as planned.\"\n\nChoose the correct verb form:",
+        opts:["proceed","proceeds","proceeded","proceeding"],
+        ans:2,
+        expl:"<strong>Explanation:</strong> The sentence describes a past event (implied by context: 'despite the heavy rain' suggests a completed scenario). The past tense form 'proceeded' is correct. 'Despite' sets up a contrast, but the tense of the main verb is determined by the timeline, not 'despite'."
+      },
+      {
+        q:"Choose the best synonym for 'vivid' as used in:\n\n\"The author used vivid descriptions to bring the story to life.\"",
+        opts:["Vague and unclear","Colorful, bright, and clear","Boring and monotonous","Very short and brief"],
+        ans:1,
+        expl:"<strong>Explanation:</strong> 'Vivid' means producing powerful feelings or very clear images in the mind — bright, lively, and realistic. In this context, 'vivid descriptions' = descriptions that are colorful and clear enough to make you feel you are there. The antonym is 'vague' or 'dull'."
+      }
+    ]
+  },
+  {
+    sek:"Potensi Skolastik", cls:"sko", icon:"🧠",
+    list:[
+      {
+        q:"Jika BUKU = B(2) + U(21) + K(11) + U(21) = 55, maka nilai MEJA = ...\n\n(A = 1, B = 2, C = 3, ... Z = 26)",
+        opts:["29","30","31","32"],
+        ans:0,
+        expl:"<strong>Pembahasan:</strong> Setiap huruf diganti nilai urutan alfabet. M=13, E=5, J=10, A=1. Jadi MEJA = 13 + 5 + 10 + 1 = 29. Cek: B=2, U=21, K=11, U=21 → BUKU = 55 ✓"
+      },
+      {
+        q:"Deret angka berikut: 2, 4, 8, 16, 32, ...\n\nAngka yang paling tepat untuk melanjutkan deret tersebut adalah ...",
+        opts:["48","56","64","72"],
+        ans:2,
+        expl:"<strong>Pembahasan:</strong> Ini adalah deret geometri dengan rasio (r) = 2. Setiap suku dikali 2. Polanya: 2×2=4, 4×2=8, 8×2=16, 16×2=32, maka 32×2 = <strong>64</strong>."
+      },
+      {
+        q:"Premis 1: Semua Dokter adalah Sarjana.\nPremis 2: Beberapa Sarjana adalah Guru.\n\nKesimpulan yang PASTI benar adalah ...",
+        opts:["Semua Dokter pasti menjadi Guru","Semua Guru pasti adalah Sarjana","Semua Sarjana adalah Dokter","Beberapa Dokter mungkin juga menjadi Guru"],
+        ans:3,
+        expl:"<strong>Pembahasan:</strong> Dokter ⊂ Sarjana (semua dokter ada di lingkaran Sarjana). Sebagian Sarjana = Guru. Maka ada kemungkinan irisan antara Dokter dan Guru, tapi tidak pasti. Jawaban D ('mungkin') adalah kesimpulan yang valid secara logika — tidak bisa dipastikan 'pasti' karena hanya 'beberapa' Sarjana yang Guru."
+      },
+      {
+        q:"Sebuah persegi panjang memiliki panjang 12 cm dan lebar 8 cm. Jika panjang dan lebar masing-masing ditambah 50%, berapakah perbandingan luas baru terhadap luas lama?",
+        opts:["3 : 2","4 : 3","9 : 4","16 : 9"],
+        ans:2,
+        expl:"<strong>Pembahasan:</strong> Luas lama = 12 × 8 = 96 cm². Panjang baru = 12 × 1,5 = 18 cm. Lebar baru = 8 × 1,5 = 12 cm. Luas baru = 18 × 12 = 216 cm². Perbandingan = 216 : 96 = <strong>9 : 4</strong>. Trik: (1,5)² = 2,25 = 9/4."
+      },
+      {
+        q:"Lengkapi analogi berikut:\n\nPenulis : Pena = Pelukis : ...",
+        opts:["Kanvas","Kuas","Cat","Galeri"],
+        ans:1,
+        expl:"<strong>Pembahasan:</strong> Hubungan analoginya adalah ALAT UTAMA yang digunakan. Penulis menggunakan PENA sebagai alat utama menulis. Pelukis menggunakan KUAS sebagai alat utama melukis. Kanvas = media/tempat (bukan alat), Cat = bahan, Galeri = tempat pameran."
+      },
+      {
+        q:"Ani lebih tua dari Budi.\nCici lebih muda dari Budi.\nDedi lebih tua dari Ani.\n\nUrutan dari yang PALING TUA ke PALING MUDA adalah ...",
+        opts:["Ani, Dedi, Budi, Cici","Dedi, Budi, Ani, Cici","Dedi, Ani, Budi, Cici","Ani, Budi, Dedi, Cici"],
+        ans:2,
+        expl:"<strong>Pembahasan:</strong> Dari premis-premis: Dedi > Ani (premis 3), Ani > Budi (premis 1), Budi > Cici (premis 2). Urutan dari tua ke muda: <strong>Dedi → Ani → Budi → Cici</strong>."
+      }
+    ]
+  }
+];
+
+let answered = {}, submitted = false;
+
+function buildQuiz() {
+  const c = document.getElementById('quiz-container');
+  c.innerHTML = '';
+  let qG = 0;
+  soal.forEach((sek) => {
+    const sh = document.createElement('div');
+    sh.className = `section-header ${sek.cls}`;
+    sh.innerHTML = `<span class="icon">${sek.icon}</span><h3>${sek.sek.toUpperCase()}</h3>`;
+    c.appendChild(sh);
+    sek.list.forEach((q) => {
+      qG++;
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.id = `q${qG}`;
+      let mainQ = q.q, passHtml = '';
+      if (q.q.includes('\n\n')) {
+        const parts = q.q.split('\n\n');
+        mainQ = parts[0];
+        passHtml = `<div class="passage">${parts[1].replace(/\n/g,'<br>')}</div>`;
+      }
+      card.innerHTML = `
+        <div class="qnum">Soal ${qG} dari 20 &bull; ${sek.sek}</div>
+        <div class="qtxt">${mainQ.replace(/\n/g,'<br>')}</div>
+        ${passHtml}
+        <div class="opts" id="opts-${qG}">
+          ${q.opts.map((o,oi) => `
+            <div class="opt" id="opt-${qG}-${oi}" onclick="pick(${qG},${oi})">
+              <span class="opt-key">${String.fromCharCode(65+oi)}.</span>
+              <span>${o}</span>
+            </div>`).join('')}
+        </div>
+        <div class="expl" id="expl-${qG}">${q.expl}</div>`;
+      c.appendChild(card);
+    });
+  });
+}
+
+function pick(qn, oi) {
+  if (submitted) return;
+  answered[qn] = oi;
+  document.querySelectorAll(`#opts-${qn} .opt`).forEach((el,i) => {
+    el.classList.toggle('selected', i === oi);
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const n = Object.keys(answered).length;
+  document.getElementById('prog').style.width = (n/20*100) + '%';
+  document.getElementById('prog-label').textContent = `${n} / 20 soal dijawab`;
+}
+
+function submitQuiz() {
+  if (submitted) return;
+  submitted = true;
+  let correct = 0, qG = 0;
+  soal.forEach((sek) => {
+    sek.list.forEach((q) => {
+      qG++;
+      const a = answered[qG];
+      const opts = document.querySelectorAll(`#opts-${qG} .opt`);
+      opts.forEach((el, i) => {
+        el.classList.remove('selected');
+        if (i === q.ans) el.classList.add('correct');
+        if (a !== undefined && i === a && i !== q.ans) el.classList.add('wrong');
+      });
+      if (a === q.ans) correct++;
+      document.getElementById(`expl-${qG}`).classList.add('show');
+      document.getElementById(`q${qG}`).scrollIntoView({behavior:'smooth', block:'nearest'});
+    });
+  });
+  const pct = Math.round(correct/20*100);
+  const rb = document.getElementById('result-box');
+  rb.className = 'result-box show ' + (pct >= 60 ? 'pass' : 'fail');
+  document.getElementById('score-val').textContent = `${pct}%`;
+  document.getElementById('score-msg').textContent = pct >= 80 ? '🏆 Luar biasa! Kamu sangat siap menghadapi ujian.' : pct >= 60 ? '👍 Bagus! Terus berlatih untuk hasil lebih maksimal.' : '💪 Jangan menyerah! Pelajari kembali pembahasan tiap soal.';
+  document.getElementById('score-detail').textContent = `Benar ${correct} soal dari 20 soal yang tersedia.`;
+  document.getElementById('stat-benar').textContent = correct;
+  document.getElementById('stat-salah').textContent = 20 - correct;
+  document.getElementById('stat-nilai').textContent = pct + '%';
+  document.getElementById('prog').style.width = '100%';
+  document.getElementById('prog-label').textContent = '20 / 20 soal dijawab';
+  rb.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function resetQuiz() {
+  answered = {};
+  submitted = false;
+  document.getElementById('result-box').className = 'result-box';
+  buildQuiz();
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
